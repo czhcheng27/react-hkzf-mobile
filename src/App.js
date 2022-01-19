@@ -1,5 +1,4 @@
-import { Button } from 'antd-mobile'
-import { BrowserRouter, Link, Route, Switch } from 'react-router-dom';
+import { Route, Switch } from 'react-router-dom';
 
 import Home from './pages/Home';
 import CityList from './pages/CityList';
@@ -7,7 +6,7 @@ import { Redirect } from 'react-router-dom/cjs/react-router-dom.min';
 
 function App() {
   return (
-    <BrowserRouter>
+    
       <div className='App'>
 
 
@@ -19,7 +18,6 @@ function App() {
         </Switch>
 
       </div>
-    </BrowserRouter>
   );
 }
 

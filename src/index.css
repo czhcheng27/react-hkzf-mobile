@@ -7,4 +7,9 @@ background-color: #fff;
 }
 * {
 box-sizing: border-box;
+touch-action: pan-y;
+}
+
+h2{
+    margin: 0;
 }
