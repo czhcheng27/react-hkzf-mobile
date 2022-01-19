@@ -17,7 +17,7 @@ const tabItems = [
   {
     title: '找房',
     icon: 'icon-findHouse',
-    path: '/home/houselist'
+    path: '/home/list'
   },
   {
     title: '资讯',
@@ -38,7 +38,13 @@ export default class Home extends Component {
     selectedTab: this.props.location.pathname
   };
 
-
+  componentDidUpdate(preProps){
+    // console.log(preProps);
+    // console.log(this.props);
+    if(preProps.location.pathname !== this.props.location.pathname){
+      this.setState({selectedTab: this.props.location.pathname})
+    }
+  }
 
   render() {
 
@@ -47,7 +53,7 @@ export default class Home extends Component {
 
       <Switch>
         <Route exact path='/home' component={Index} />
-        <Route path='/home/houselist' component={HouseList} />
+        <Route path='/home/list' component={HouseList} />
         <Route path='/home/news' component={News} />
         <Route path='/home/profile' component={Profile} />
       </Switch>

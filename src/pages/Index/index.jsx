@@ -16,19 +16,19 @@ const navs = [
     path: '/home/list'
   },
   {
-    id: 1,
+    id: 2,
     img: nav2,
     title: '合租',
-    path: '/home/share'
+    path: '/home/list'
   },
   {
-    id: 1,
+    id: 3,
     img: nav3,
     title: '地图找房',
     path: '/home/map'
   },
   {
-    id: 1,
+    id: 4,
     img: nav4,
     title: '去出租',
     path: '/home/rent'
