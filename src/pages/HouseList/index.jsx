@@ -1,9 +1,9 @@
 import React, { Component } from 'react';
 
-export default class Sub extends Component {
+export default class HouseList extends Component {
   render() {
     return <div>
-        子路由
+        HouseList
     </div>;
   }
 }
