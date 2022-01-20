@@ -10,6 +10,6 @@ box-sizing: border-box;
 touch-action: pan-y;
 }
 
-h2, p{
+h2, h3, p{
     margin: 0;
 }

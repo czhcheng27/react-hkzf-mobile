@@ -1,5 +1,5 @@
 import React, { Component } from 'react';
-import { Carousel, Flex, Grid } from 'antd-mobile';
+import { Carousel, Flex, Grid, WingBlank } from 'antd-mobile';
 import axios from 'axios'
 
 import nav1 from '../../assets/images/nav-1.png'
@@ -41,7 +41,8 @@ export default class Index extends Component {
     swipers: [],
     // 轮播图不会自动播放，起始state添加一个标识
     isSwiperLoaded: false,
-    groups: []
+    groups: [],
+    news: []
   }
 
   getSwipers = async () => {
@@ -66,9 +67,17 @@ export default class Index extends Component {
     })
   }
 
+  getNews = async () => {
+    let result = await axios.get('http://localhost:8080/home/news?area=AREA%7C88cff55c-aaa4-e2e0')
+    this.setState({
+      news: result.data.body
+    })
+  }
+
   componentDidMount() {
     this.getSwipers()
     this.getGroups()
+    this.getNews()
   }
 
   // 渲染轮播图结构
@@ -89,6 +98,27 @@ export default class Index extends Component {
           style={{ width: '100%', verticalAlign: 'top' }}
         />
       </a>
+    ))
+  }
+
+  renderNews() {
+    return this.state.news.map(item => (
+      <div className="news-item" key={item.id}>
+        <div className="imgwrap">
+          <img
+            className="img"
+            src={`http://localhost:8080${item.imgSrc}`}
+            alt=""
+          />
+        </div>
+        <Flex className="content" direction="column" justify="between">
+          <h3 className="title">{item.title}</h3>
+          <Flex className="info" justify="between">
+            <span>{item.from}</span>
+            <span>{item.date}</span>
+          </Flex>
+        </Flex>
+      </div>
     ))
   }
 
@@ -157,7 +187,11 @@ export default class Index extends Component {
           />
         </div>
 
-
+        {/* 最新资讯 */}
+        <div className="news">
+          <h3 className="group-title">最新资讯</h3>
+          <WingBlank size="md">{this.renderNews()}</WingBlank>
+        </div>
 
 
       </div>

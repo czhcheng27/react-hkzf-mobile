@@ -65,4 +65,34 @@
 .group .am-flexbox .am-grid-item:first-child {
   margin-right: 10px;
 }
+.news {
+  padding: 10px;
+}
+.news .group-title {
+  font-size: 15px;
+  margin: 0px 0 5px 10px;
+}
+.news .news-item {
+  height: 120px;
+  display: flex;
+  align-items: center;
+}
+.news .imgwrap {
+  float: left;
+}
+.news .imgwrap img {
+  height: 90px;
+  width: 120px;
+}
+.news .content {
+  padding-left: 12px;
+  height: 90px;
+}
+.news .content .title {
+  font-size: 14px;
+  margin-bottom: 15px;
+}
+.news .content .info {
+  width: 100%;
+}
 /*# sourceMappingURL=./index.css.map */
