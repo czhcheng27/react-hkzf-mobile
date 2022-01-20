@@ -1,5 +1,5 @@
 import React, { Component } from 'react';
-import { Carousel, Flex, WhiteSpace } from 'antd-mobile';
+import { Carousel, Flex, Grid } from 'antd-mobile';
 import axios from 'axios'
 
 import nav1 from '../../assets/images/nav-1.png'
@@ -40,7 +40,8 @@ export default class Index extends Component {
   state = {
     swipers: [],
     // 轮播图不会自动播放，起始state添加一个标识
-    isSwiperLoaded: false
+    isSwiperLoaded: false,
+    groups: []
   }
 
   getSwipers = async () => {
@@ -52,8 +53,22 @@ export default class Index extends Component {
     })
   }
 
+  getGroups = async () => {
+    let result = await axios.get('http://localhost:8080/home/groups', {
+      params: {
+        area: 'AREA|88cff55c-aaa4-e2e0'
+      }
+    })
+    // console.log(result);
+
+    this.setState({
+      groups: result.data.body
+    })
+  }
+
   componentDidMount() {
     this.getSwipers()
+    this.getGroups()
   }
 
   // 渲染轮播图结构
@@ -93,7 +108,7 @@ export default class Index extends Component {
           )}
         </div>
 
-
+        {/* 导航菜单 */}
         <Flex className='nav'>
           {
             navs.map((obj) => {
@@ -110,7 +125,41 @@ export default class Index extends Component {
           }
 
         </Flex>
-        <WhiteSpace size="lg" />
+
+        {/* 租房小组 */}
+        <div className='group'>
+          <h3 className='group-title'>租房小组<span className='more'>更多</span>
+          </h3>
+
+          <Grid
+            data={this.state.groups}
+            columnNum={2}
+            square={false}
+            hasLine={false}
+            // renderItem={dataItem => (
+            //   <div style={{ padding: '12.5px' }}>
+            //     <img src={dataItem.icon} style={{ width: '75px', height: '75px' }} alt="" />
+            //     <div style={{ color: '#888', fontSize: '14px', marginTop: '12px' }}>
+            //       <span>I am title..</span>
+            //     </div>
+            //   </div>
+            // )}
+            renderItem={(obj) => (
+                <Flex className="group-item" key={obj.id}>
+
+                  <div className="desc">
+                    <p className="title">{obj.title}</p>
+                    <span className="info">{obj.desc}</span>
+                  </div>
+                  <img src={`http://localhost:8080${obj.imgSrc}`} alt="" />
+                </Flex>
+            )}
+          />
+        </div>
+
+
+
+
       </div>
     )
   }

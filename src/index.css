@@ -3,13 +3,13 @@ body {
 height: 100%;
 font-family: 'Microsoft YaHei';
 color: #333;
-background-color: #fff;
+background-color: white;
 }
 * {
 box-sizing: border-box;
 touch-action: pan-y;
 }
 
-h2{
+h2, p{
     margin: 0;
 }
