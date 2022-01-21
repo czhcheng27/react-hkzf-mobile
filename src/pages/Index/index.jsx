@@ -35,6 +35,10 @@ const navs = [
   },
 ]
 
+navigator.geolocation.getCurrentPosition(position => {
+  console.log('position', position);
+})
+
 export default class Index extends Component {
 
   state = {
