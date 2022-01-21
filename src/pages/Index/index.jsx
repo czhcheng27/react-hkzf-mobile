@@ -7,6 +7,7 @@ import nav2 from '../../assets/images/nav-2.png'
 import nav3 from '../../assets/images/nav-3.png'
 import nav4 from '../../assets/images/nav-4.png'
 import './index.css'
+import { getCurrentCity } from '../../utils';
 
 const navs = [
   {
@@ -79,21 +80,29 @@ export default class Index extends Component {
     })
   }
 
-  componentDidMount() {
+  async componentDidMount() {
     this.getSwipers()
     this.getGroups()
     this.getNews()
 
-    const curCity = new window.BMapGL.LocalCity()
-    curCity.get(async(data)=>{
-      // console.log('asd', data);
-      const result = await axios.get(`http://localhost:8080/area/info?name=${data.name}`)
-      // console.log(result.data.body.label);
+    // const curCity = new window.BMapGL.LocalCity()
+    // curCity.get(async(data)=>{
+    //   // console.log('asd', data);
+    //   const result = await axios.get(`http://localhost:8080/area/info?name=${data.name}`)
+    //   // console.log(result.data.body.label);
 
-      this.setState({
-        curCityName: result.data.body.label
-      })
+    //   this.setState({
+    //     curCityName: result.data.body.label
+    //   })
+    // })
+
+    const curCityName = await getCurrentCity()
+    // console.log(curCityName);
+
+    this.setState({
+      curCityName: curCityName.label
     })
+
   }
 
   // 渲染轮播图结构

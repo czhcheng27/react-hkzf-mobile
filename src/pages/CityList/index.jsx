@@ -1,6 +1,7 @@
 import React, { Component } from 'react';
 import { NavBar, Icon } from 'antd-mobile';
 import axios from 'axios';
+import { getCurrentCity } from '../../utils';
 
 export default class CityList extends Component {
 
@@ -50,7 +51,9 @@ export default class CityList extends Component {
 
     cityIndex.unshift('hot')
 
-    console.log(cityList, cityIndex);
+    const currentCity = await getCurrentCity()
+
+    console.log(cityList, cityIndex, currentCity);
 
   }
 
