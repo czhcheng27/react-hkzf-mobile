@@ -35,9 +35,9 @@ const navs = [
   },
 ]
 
-navigator.geolocation.getCurrentPosition(position => {
-  console.log('position', position);
-})
+// navigator.geolocation.getCurrentPosition(position => {
+//   console.log('position', position);
+// })
 
 export default class Index extends Component {
 
@@ -46,7 +46,8 @@ export default class Index extends Component {
     // 轮播图不会自动播放，起始state添加一个标识
     isSwiperLoaded: false,
     groups: [],
-    news: []
+    news: [],
+    curCityName: ''
   }
 
   getSwipers = async () => {
@@ -82,6 +83,17 @@ export default class Index extends Component {
     this.getSwipers()
     this.getGroups()
     this.getNews()
+
+    const curCity = new window.BMapGL.LocalCity()
+    curCity.get(async(data)=>{
+      // console.log('asd', data);
+      const result = await axios.get(`http://localhost:8080/area/info?name=${data.name}`)
+      // console.log(result.data.body.label);
+
+      this.setState({
+        curCityName: result.data.body.label
+      })
+    })
   }
 
   // 渲染轮播图结构
@@ -150,7 +162,7 @@ export default class Index extends Component {
                 className="location"
                 onClick={() => this.props.history.push('/citylist')}
               >
-                <span className="name">上海</span>
+                <span className="name">{this.state.curCityName}</span>
                 <i className="iconfont icon-arrow" />
               </div>
 
