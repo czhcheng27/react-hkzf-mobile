@@ -1,9 +1,75 @@
 import React, { Component } from 'react';
+import { NavBar, Icon } from 'antd-mobile';
+import axios from 'axios';
 
 export default class CityList extends Component {
+
+  //渲染城市列表数据格式：{a:[{}, {}, ...], b:[{}, {}, ...], ...}
+  //渲染索引的格式：['a', 'b', 'c', ...]
+  formatCityData = (list) => {
+    //传入list格式：[{}, {}, ...]
+    //{label: '北京', value: 'AREA|88cff55c-aaa4-e2e0', pinyin: 'beijing', short: 'bj'}
+
+    let cityList = {}
+
+    list.forEach(obj => {
+      //得到各城市首字母
+      const first = obj.short.substr(0,1)
+      // console.log(first);
+
+      //判断citylist中是否有该分类
+      if(cityList[first]){
+        //有就往里push数据
+        cityList[first].push(obj)
+      }else{
+        //没有就创建一个数组，然后把城市信息添加到里面
+        cityList[first] = [obj]
+      }
+
+    });
+
+    // console.log(cityList);
+
+    const cityIndex = Object.keys(cityList).sort()
+
+    // console.log(cityIndex);
+
+    return {cityList, cityIndex}
+
+  }
+
+  getCityList = async () => {
+    const result = await axios.get('http://localhost:8080/area/city?level=1')
+    // console.log('result', result);
+    const  {cityList, cityIndex} = this.formatCityData(result.data.body)//[{}, {}, {}, ...]
+
+    const hotResult = await axios.get('http://localhost:8080/area/hot')
+    // console.log(hotResult);
+
+    cityList['hot'] = hotResult
+
+    cityIndex.unshift('hot')
+
+    console.log(cityList, cityIndex);
+
+  }
+
+  componentDidMount() {
+    this.getCityList()
+  }
+
   render() {
-    return <div>
-        CityList
-    </div>;
+    return (
+      <div>
+        <NavBar
+          style={{ backgroundColor: 'rgb(235 235 235)' }}
+          mode="light"
+          icon={<Icon type="left" style={{ color: '#333' }} />}
+          onLeftClick={() => this.props.history.go(-1)}
+        >
+          城市列表
+        </NavBar>
+      </div>
+    )
   }
 }
