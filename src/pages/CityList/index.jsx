@@ -4,24 +4,18 @@ import axios from 'axios';
 import { List, AutoSizer } from 'react-virtualized'
 
 import { getCurrentCity } from '../../utils';
+import './index.css'
 
-const list = Array(100).fill('sadsadasd')
 
-function rowRenderer({
-  key, // Unique key within array of rows
-  index, // Index of row within collection
-  isScrolling, // The List is currently being scrolled
-  isVisible, // This row is visible within the List (eg it is not an overscanned row)
-  style, // Style object to be applied to row (to position it)
-}) {
-  return (
-    <div key={key} style={style}>
-      {list[index]} {index}
-    </div>
-  );
-}
+const titleHeight = 36
+const cityHeight = 50
 
 export default class CityList extends Component {
+
+  state = {
+    cityList: {},
+    cityIndex: []
+  }
 
   //渲染城市列表数据格式：{a:[{}, {}, ...], b:[{}, {}, ...], ...}
   //渲染索引的格式：['a', 'b', 'c', ...]
@@ -57,6 +51,18 @@ export default class CityList extends Component {
 
   }
 
+  formatCityIndex = (letter) => {
+    switch (letter) {
+      case '#':
+        return '当前定位'
+      case 'hot':
+        return '热门城市'
+
+      default:
+        return letter.toUpperCase()
+    }
+  }
+
   getCityList = async () => {
     const result = await axios.get('http://localhost:8080/area/city?level=1')
     // console.log('result', result);
@@ -65,18 +71,60 @@ export default class CityList extends Component {
     const hotResult = await axios.get('http://localhost:8080/area/hot')
     // console.log(hotResult);
 
-    cityList['hot'] = hotResult
+    cityList['hot'] = hotResult.data.body
 
     cityIndex.unshift('hot')
 
     const currentCity = await getCurrentCity()
+    // console.log(currentCity);
 
-    cityList['#'] = currentCity
+    cityList['#'] = [currentCity]
 
     cityIndex.unshift('#')
 
-    console.log(cityList, cityIndex, currentCity);
+    // console.log(cityList, cityIndex, currentCity);
 
+    this.setState({ cityList, cityIndex })
+
+  }
+
+  getRowHeight = ({ index }) => {
+    // console.log(index);
+    const {cityList, cityIndex} = this.state
+    // console.log(cityList);
+    // console.log(cityList[cityIndex[index]]);
+    let cityNumber = cityList[cityIndex[index]].length
+    // console.log(cityNumber);
+    let result = titleHeight + cityNumber*cityHeight
+    // console.log(result);
+    //動態高度：titleHeight + 城市數量*cityHeight
+    return result
+  }
+
+  rowRenderer = ({
+    key, // Unique key within array of rows
+    index, // Index of row within collection
+    isScrolling, // The List is currently being scrolled
+    isVisible, // This row is visible within the List (eg it is not an overscanned row)
+    style, // Style object to be applied to row (to position it)
+  }) => {
+    const { cityIndex, cityList } = this.state
+    // console.log(cityIndex);
+    const letter = cityIndex[index]
+    // console.log(cityList[letter]);
+    return (
+      <div key={key} style={style} className='city'>
+        <div className="title">{this.formatCityIndex(letter)}</div>
+        {
+          cityList[letter].map((obj) => {
+            return (
+              <div className="name" key={obj.value}>{obj.label}</div>
+            )
+          })
+        }
+        
+      </div>
+    );
   }
 
   componentDidMount() {
@@ -85,9 +133,9 @@ export default class CityList extends Component {
 
   render() {
     return (
-      <div className='citylist' style={{height:'100%', paddingTop:'50px'}}>
+      <div className='citylist' style={{ height: '100%', paddingTop: '50px' }}>
         <NavBar
-          style={{ backgroundColor: 'rgb(235 235 235)', marginTop:'-50px' }}
+          style={{ backgroundColor: 'rgb(235 235 235)', marginTop: '-50px' }}
           mode="light"
           icon={<Icon type="left" style={{ color: '#333' }} />}
           onLeftClick={() => this.props.history.go(-1)}
@@ -99,9 +147,9 @@ export default class CityList extends Component {
           {({ height, width }) => (
             <List
               height={height}
-              rowCount={list.length}
-              rowHeight={50}
-              rowRenderer={rowRenderer}
+              rowCount={this.state.cityIndex.length}
+              rowHeight={this.getRowHeight}
+              rowRenderer={this.rowRenderer}
               width={width}
             />
           )}
