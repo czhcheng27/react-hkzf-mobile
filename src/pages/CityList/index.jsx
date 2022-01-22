@@ -1,5 +1,5 @@
 import React, { Component } from 'react';
-import { NavBar, Icon } from 'antd-mobile';
+import { NavBar, Icon, Toast } from 'antd-mobile';
 import axios from 'axios';
 import { List, AutoSizer } from 'react-virtualized'
 
@@ -9,6 +9,8 @@ import './index.css'
 
 const titleHeight = 36
 const cityHeight = 50
+
+const HOUSE_CITY = ['北京', '上海', '广州', '深圳']
 
 export default class CityList extends Component {
 
@@ -108,6 +110,7 @@ export default class CityList extends Component {
     return result
   }
 
+  // 左侧城市列表排版
   rowRenderer = ({
     key, // Unique key within array of rows
     index, // Index of row within collection
@@ -125,13 +128,27 @@ export default class CityList extends Component {
         {
           cityList[letter].map((obj) => {
             return (
-              <div className="name" key={obj.value}>{obj.label}</div>
+              <div 
+                className="name" 
+                key={obj.value}
+                onClick={() => this.changeCity(obj)}
+                >{obj.label}</div>
             )
           })
         }
 
       </div>
     );
+  }
+
+  changeCity = ({ label, value }) => {
+    // console.log(city);
+    if(HOUSE_CITY.indexOf(label) > -1){
+      localStorage.setItem('hkzf_city', JSON.stringify({ label, value }))
+      this.props.history.go(-1)
+    }else{
+      Toast.info('该城市暂无房源数据', 1.5, null, false)
+    }
   }
 
   onRowsRendered = ({startIndex}) => {
