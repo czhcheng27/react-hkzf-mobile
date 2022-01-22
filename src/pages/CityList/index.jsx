@@ -128,9 +128,18 @@ export default class CityList extends Component {
     );
   }
 
+  onRowsRendered = ({startIndex}) => {
+    console.log(startIndex);
+    if(this.state.activeIndex !== startIndex){
+      this.setState({
+        activeIndex: startIndex
+      })
+    }
+  }
+
   renderIndex = () => {
     const { cityIndex, activeIndex } = this.state
-    console.log('asd')
+    // console.log('asd')
     return cityIndex.map((item, index) => (
       <li className="city-index-item" key={item}>
         <span className={activeIndex === index ? 'index-active' : ''}>
@@ -163,6 +172,7 @@ export default class CityList extends Component {
               rowCount={this.state.cityIndex.length}
               rowHeight={this.getRowHeight}
               rowRenderer={this.rowRenderer}
+              onRowsRendered={this.onRowsRendered}
               width={width}
             />
           )}
