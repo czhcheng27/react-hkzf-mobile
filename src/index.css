@@ -10,7 +10,7 @@ html, body {
     touch-action: pan-y;
 }
 
-h2, h3, p{
+h2, h3, p, ul{
     margin: 0;
 }
 

@@ -14,7 +14,8 @@ export default class CityList extends Component {
 
   state = {
     cityList: {},
-    cityIndex: []
+    cityIndex: [],
+    activeIndex: 0
   }
 
   //渲染城市列表数据格式：{a:[{}, {}, ...], b:[{}, {}, ...], ...}
@@ -90,12 +91,12 @@ export default class CityList extends Component {
 
   getRowHeight = ({ index }) => {
     // console.log(index);
-    const {cityList, cityIndex} = this.state
+    const { cityList, cityIndex } = this.state
     // console.log(cityList);
     // console.log(cityList[cityIndex[index]]);
     let cityNumber = cityList[cityIndex[index]].length
     // console.log(cityNumber);
-    let result = titleHeight + cityNumber*cityHeight
+    let result = titleHeight + cityNumber * cityHeight
     // console.log(result);
     //動態高度：titleHeight + 城市數量*cityHeight
     return result
@@ -122,9 +123,21 @@ export default class CityList extends Component {
             )
           })
         }
-        
+
       </div>
     );
+  }
+
+  renderIndex = () => {
+    const { cityIndex, activeIndex } = this.state
+    console.log('asd')
+    return cityIndex.map((item, index) => (
+      <li className="city-index-item" key={item}>
+        <span className={activeIndex === index ? 'index-active' : ''}>
+          {item === 'hot' ? '热' : item.toUpperCase()}
+        </span>
+      </li>
+    ))
   }
 
   componentDidMount() {
@@ -154,6 +167,11 @@ export default class CityList extends Component {
             />
           )}
         </AutoSizer>
+
+        {/* 右侧索引 */}
+        <div className="city-index">
+          {this.renderIndex()}
+        </div>
       </div>
     )
   }
