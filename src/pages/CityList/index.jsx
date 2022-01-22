@@ -1,10 +1,11 @@
 import React, { Component } from 'react';
-import { NavBar, Icon, Toast } from 'antd-mobile';
+import { Toast } from 'antd-mobile';
 import axios from 'axios';
 import { List, AutoSizer } from 'react-virtualized'
 
 import { getCurrentCity } from '../../utils';
 import './index.css'
+import NavHeader from '../../components/NavHeader';
 
 
 const titleHeight = 36
@@ -185,14 +186,21 @@ export default class CityList extends Component {
   render() {
     return (
       <div className='citylist' style={{ height: '100%', paddingTop: '50px' }}>
-        <NavBar
-          style={{ backgroundColor: 'rgb(235 235 235)', marginTop: '-50px' }}
+        {/* <NavBar
+          className='navbar'
+          // style={{ backgroundColor: 'rgb(235 235 235)', marginTop: '-50px' }}
           mode="light"
           icon={<Icon type="left" style={{ color: '#333' }} />}
           onLeftClick={() => this.props.history.go(-1)}
         >
           城市列表
-        </NavBar>
+        </NavBar> */}
+        <NavHeader
+          // onLeftClick = {() => {
+          //   console.log('asd');
+          //   alert('asd')
+          // }}
+        >城市列表</NavHeader>
 
         <AutoSizer>
           {({ height, width }) => (

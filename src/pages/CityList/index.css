@@ -1,3 +1,6 @@
+.citylist .navbar {
+  margin-top: -50px;
+}
 .city .title {
   font-size: 14px;
   padding: 10px 15px;

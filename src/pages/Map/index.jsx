@@ -1,4 +1,6 @@
 import React, { Component } from 'react';
+import NavHeader from '../../components/NavHeader';
+
 import './index.css'
 
 export default class Map extends Component {
@@ -11,6 +13,9 @@ export default class Map extends Component {
     render() {
         return (
             <div className='map'>
+
+                <NavHeader>地图找房</NavHeader>
+
                 <div id='container'>
                     
                 </div>
