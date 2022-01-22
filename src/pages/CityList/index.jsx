@@ -12,12 +12,16 @@ const cityHeight = 50
 
 export default class CityList extends Component {
 
-  state = {
-    cityList: {},
-    cityIndex: [],
-    activeIndex: 0
-  }
+  constructor(props){
+    super(props)
+    this.state = {
+      cityList: {},
+      cityIndex: [],
+      activeIndex: 0
+    }
 
+    this.cityListComponent = React.createRef()
+  }
   //渲染城市列表数据格式：{a:[{}, {}, ...], b:[{}, {}, ...], ...}
   //渲染索引的格式：['a', 'b', 'c', ...]
   formatCityData = (list) => {
@@ -87,6 +91,8 @@ export default class CityList extends Component {
 
     this.setState({ cityList, cityIndex })
 
+    this.cityListComponent.current.measureAllRows()
+
   }
 
   getRowHeight = ({ index }) => {
@@ -141,7 +147,13 @@ export default class CityList extends Component {
     const { cityIndex, activeIndex } = this.state
     // console.log('asd')
     return cityIndex.map((item, index) => (
-      <li className="city-index-item" key={item}>
+      <li 
+        className="city-index-item" 
+        key={item}
+        onClick={() => {
+          this.cityListComponent.current.scrollToRow(index)
+        }}
+        >
         <span className={activeIndex === index ? 'index-active' : ''}>
           {item === 'hot' ? '热' : item.toUpperCase()}
         </span>
@@ -168,12 +180,14 @@ export default class CityList extends Component {
         <AutoSizer>
           {({ height, width }) => (
             <List
+              ref={this.cityListComponent}
               height={height}
               rowCount={this.state.cityIndex.length}
               rowHeight={this.getRowHeight}
               rowRenderer={this.rowRenderer}
               onRowsRendered={this.onRowsRendered}
               width={width}
+              scrollToAlignment='start'
             />
           )}
         </AutoSizer>
