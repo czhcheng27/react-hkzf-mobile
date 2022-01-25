@@ -1,3 +1,4 @@
+import { Toast } from 'antd-mobile';
 import axios from 'axios';
 import React, { Component } from 'react';
 import { Link } from 'react-router-dom';
@@ -105,15 +106,31 @@ export default class Map extends Component {
     // 1 接收区域 id 参数，获取该区域下的房源数据
     // 2 获取房源类型以及下级地图缩放级别
     async renderOverlays(id) {
-        const res = await axios.get(`http://localhost:8080/area/map?id=${id}`)
-        // console.log('renderOverlays 获取到的数据：', res)
-        const data = res.data.body
-        // 调用 getTypeAndZoom 方法获取级别和类型
-        const { nextZoom, type } = this.getTypeAndZoom()
-        data.forEach(item => {
-            // 创建覆盖物
-            this.createOverlays(item, nextZoom, type)
-        })
+
+        try {
+            //开启loading
+            Toast.loading('加载中...', 0, null, false)
+
+            const res = await axios.get(`http://localhost:8080/area/map?id=${id}`)
+            // console.log('renderOverlays 获取到的数据：', res)
+
+            //关闭loading
+            Toast.hide()
+
+            const data = res.data.body
+            // 调用 getTypeAndZoom 方法获取级别和类型
+            const { nextZoom, type } = this.getTypeAndZoom()
+            data.forEach(item => {
+                // 创建覆盖物
+                this.createOverlays(item, nextZoom, type)
+            })
+        }
+
+        catch (e) {
+            //关闭loading
+            Toast.hide()
+        }
+
     }
 
     // 计算要绘制的覆盖物类型和下一个缩放级别
@@ -246,14 +263,30 @@ export default class Map extends Component {
 
     // 获取小区房源数据
     async getHousesList(id) {
-        const res = await axios.get(`http://localhost:8080/houses?cityId=${id}`)
-        // console.log('小区的房源数据:', res)
-        this.setState({
-            housesList: res.data.body.list,
 
-            // 展示房源列表
-            isShowList: true
-        })
+        try {
+            //开启loading
+            Toast.loading('加载中...', 0, null, false)
+
+            const res = await axios.get(`http://localhost:8080/houses?cityId=${id}`)
+            // console.log('小区的房源数据:', res)
+
+            //关闭loading
+            Toast.hide()
+
+            this.setState({
+                housesList: res.data.body.list,
+
+                // 展示房源列表
+                isShowList: true
+            })
+        }
+
+        catch (e) {
+            //关闭loading
+            Toast.hide()
+        }
+
     }
 
     // 封装渲染房屋列表的方法
