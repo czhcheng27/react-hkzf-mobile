@@ -1,5 +1,6 @@
 import axios from 'axios';
 import React, { Component } from 'react';
+import { Link } from 'react-router-dom';
 import NavHeader from '../../components/NavHeader';
 
 import './index.css'
@@ -15,6 +16,13 @@ const labelStyle = {
 }
 
 export default class Map extends Component {
+
+    state = {
+        // 小区下的房源列表
+        housesList: [],
+        // 表示是否展示房源列表
+        isShowList: false
+    }
 
     componentDidMount() {
 
@@ -80,6 +88,16 @@ export default class Map extends Component {
                 alert('您选择的地址没有解析到结果！');
             }
         }, label)
+
+        // 给地图绑定移动事件
+        map.addEventListener('movestart', () => {
+            // console.log('movestart')
+            if (this.state.isShowList) {
+                this.setState({
+                    isShowList: false
+                })
+            }
+        })
     }
 
 
@@ -217,11 +235,61 @@ export default class Map extends Component {
 
         // 添加单击事件
         label.addEventListener('click', () => {
-            console.log('小区被点击了')
+            // console.log('小区被点击了')
+            this.getHousesList(id)
         })
 
         // 添加覆盖物到地图中
         this.map.addOverlay(label)
+    }
+
+
+    // 获取小区房源数据
+    async getHousesList(id) {
+        const res = await axios.get(`http://localhost:8080/houses?cityId=${id}`)
+        // console.log('小区的房源数据:', res)
+        this.setState({
+            housesList: res.data.body.list,
+
+            // 展示房源列表
+            isShowList: true
+        })
+    }
+
+    // 封装渲染房屋列表的方法
+    renderHousesList() {
+        return this.state.housesList.map(item => (
+            <div className='house' key={item.houseCode}>
+                <div className='imgWrap'>
+                    <img
+                        className='img'
+                        src={`http://localhost:8080${item.houseImg}`}
+                        alt=""
+                    />
+                </div>
+                <div className='content'>
+                    <h3 className='title'>{item.title}</h3>
+                    <div className='desc'>{item.desc}</div>
+                    <div>
+                        {/* ['近地铁', '随时看房'] */}
+                        {item.tags.map((tag, index) => {
+                            const tagClass = 'tag' + (index + 1)
+                            return (
+                                <span
+                                    className={['tag', tagClass].join(' ')}
+                                    key={tag}
+                                >
+                                    {tag}
+                                </span>
+                            )
+                        })}
+                    </div>
+                    <div className='price'>
+                        <span className='priceNum'>{item.price}</span> 元/月
+                    </div>
+                </div>
+            </div>
+        ))
     }
 
 
@@ -231,8 +299,27 @@ export default class Map extends Component {
 
                 <NavHeader>地图找房</NavHeader>
 
-                <div id='container'>
+                <div id='container' className='container' />
 
+                {/* 房源列表 */}
+                {/* 添加 styles.show 展示房屋列表 */}
+                <div
+                    className={[
+                        'houseList',
+                        this.state.isShowList ? 'show' : ''
+                    ].join(' ')}
+                >
+                    <div className='titleWrap'>
+                        <h1 className='listTitle'>房屋列表</h1>
+                        <Link className='titleMore' to="/home/list">
+                            更多房源
+                        </Link>
+                    </div>
+
+                    <div className='houseItems'>
+                        {/* 房屋结构 */}
+                        {this.renderHousesList()}
+                    </div>
                 </div>
             </div>
         )
