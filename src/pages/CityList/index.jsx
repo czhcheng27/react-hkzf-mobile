@@ -72,8 +72,10 @@ export default class CityList extends Component {
   }
 
   getCityList = async () => {
+    Toast.loading('加载中...', 0, null, false)
     const result = await axios.get('http://localhost:8080/area/city?level=1')
     // console.log('result', result);
+    Toast.hide()
     const { cityList, cityIndex } = this.formatCityData(result.data.body)//[{}, {}, {}, ...]
 
     const hotResult = await axios.get('http://localhost:8080/area/hot')

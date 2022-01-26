@@ -1,5 +1,5 @@
 import React, { Component } from 'react';
-import { NavBar, Icon } from 'antd-mobile'
+import { NavBar, Icon, Toast } from 'antd-mobile'
 import { withRouter } from 'react-router-dom'
 import PropTypes from 'prop-types';
 
@@ -17,7 +17,10 @@ class NavHeader extends Component {
     render() {
 
         const { onLeftClick, children } = this.props
-        const defaultHandler = () => this.props.history.go(-1)
+        const defaultHandler = () => {
+            this.props.history.go(-1)
+            Toast.hide()
+        }
 
         return (
             <NavBar

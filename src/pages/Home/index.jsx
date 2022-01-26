@@ -1,6 +1,7 @@
 import React, { Component } from 'react';
 import { Route, Switch } from 'react-router-dom';
-import { TabBar } from 'antd-mobile';
+import { TabBar, Flex } from 'antd-mobile';
+import PubSub from 'pubsub-js';
 
 import './index.css'
 import Index from '../Index';
@@ -35,22 +36,66 @@ export default class Home extends Component {
 
   state = {
     // 控制默认选中
-    selectedTab: this.props.location.pathname
+    selectedTab: this.props.location.pathname,
+    curCityName: ''
   };
 
-  componentDidUpdate(preProps){
+  componentDidMount(){
+    PubSub.subscribe('curCityName', (_,curCityName) => {
+      this.setState({
+        curCityName
+      })
+    })
+  }
+
+  componentDidUpdate(preProps) {
     // console.log(preProps);
     // console.log(this.props);
-    if(preProps.location.pathname !== this.props.location.pathname){
-      this.setState({selectedTab: this.props.location.pathname})
+    if (preProps.location.pathname !== this.props.location.pathname) {
+      this.setState({ selectedTab: this.props.location.pathname })
     }
   }
 
   render() {
 
+    const url = this.props.location.pathname
     // console.log(this.props.location.pathname);
     return <div className='home'>
 
+      {
+        url === '/home' ? 
+
+        // 搜索框
+        <Flex className="search-box">
+        {/* 左侧白色区域 */}
+        <Flex className="search">
+          {/* 位置 */}
+          <div
+            className="location"
+            onClick={() => this.props.history.push('/citylist')}
+          >
+            <span className="name">{this.state.curCityName}</span>
+            <i className="iconfont icon-arrow" />
+          </div>
+
+          {/* 搜索表单 */}
+          <div
+            className="form"
+            onClick={() => this.props.history.push('/search')}
+          >
+            <i className="iconfont icon-seach" />
+            <span className="text">请输入小区或地址</span>
+          </div>
+        </Flex>
+        {/* 右侧地图图标 */}
+        <i
+          className="iconfont icon-map"
+          onClick={() => this.props.history.push('/map')}
+        />
+      </Flex>
+        : ''
+      }
+      
       <Switch>
         <Route exact path='/home' component={Index} />
         <Route path='/home/list' component={HouseList} />
@@ -61,8 +106,9 @@ export default class Home extends Component {
       {/* tabbar */}
 
       <TabBar
-        tintColor="#21b97a"
-        barTintColor="white"
+        tintColor="#ebebeb"
+        barTintColor="#21b97a"
+        unselectedTintColor='black'
         noRenderContent={true}
       >
 
@@ -86,7 +132,7 @@ export default class Home extends Component {
             )
           })
         }
-        
+
       </TabBar>
     </div>
   }
