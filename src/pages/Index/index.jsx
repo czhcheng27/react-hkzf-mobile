@@ -27,7 +27,7 @@ const navs = [
     id: 3,
     img: nav3,
     title: '地图找房',
-    path: '/home/map'
+    path: '/map'
   },
   {
     id: 4,

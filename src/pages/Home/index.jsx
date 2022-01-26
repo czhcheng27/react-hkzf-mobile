@@ -5,9 +5,9 @@ import PubSub from 'pubsub-js';
 
 import './index.css'
 import Index from '../Index';
-import HouseList from '../HouseList';
 import News from '../News';
 import Profile from '../Profile';
+import Map from '../Map';
 
 const tabItems = [
   {
@@ -18,7 +18,7 @@ const tabItems = [
   {
     title: '找房',
     icon: 'icon-findHouse',
-    path: '/home/list'
+    path: '/map'
   },
   {
     title: '资讯',
@@ -98,7 +98,7 @@ export default class Home extends Component {
       
       <Switch>
         <Route exact path='/home' component={Index} />
-        <Route path='/home/list' component={HouseList} />
+        <Route path='/map' component={Map} />
         <Route path='/home/news' component={News} />
         <Route path='/home/profile' component={Profile} />
       </Switch>

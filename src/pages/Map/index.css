@@ -1,11 +1,11 @@
 .map,
 #container {
-  height: 90%;
+  height: 100%;
 }
 .map .navbar {
   width: 100%;
-  position: relative;
-  z-index: 1;
+  position: fixed;
+  z-index: 11;
 }
 /* 覆盖物样式： */
 .bubble {
